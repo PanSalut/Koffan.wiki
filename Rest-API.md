@@ -1,6 +1,8 @@
 # REST API
 
-Koffan provides a REST API for programmatic access to shopping lists.
+Koffan provides a REST API for programmatic access to shopping lists. This is especially useful if you want to migrate from another service to Koffan.
+
+> **Tip:** Share this documentation with an AI assistant (like ChatGPT or Claude) and ask it to help you migrate your data. The AI can read your export file and generate the right API calls to import everything into Koffan.
 
 ## Overview
 
