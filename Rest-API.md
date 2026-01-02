@@ -8,6 +8,8 @@ Koffan provides a REST API for programmatic access to shopping lists.
 - **Authentication:** Bearer token
 - **Content-Type:** `application/json`
 
+> **Quick start:** Use the [Batch endpoint](#batch-operations) to create a complete shopping list with sections and items in a single request!
+
 ## Enabling the API
 
 The API is disabled by default. To enable it, set the `API_TOKEN` environment variable:
@@ -328,13 +330,22 @@ POST /api/v1/items/:id/move-down
 
 ## Batch Operations
 
-Create complex structures in a single request with automatic transaction handling.
+**The most powerful endpoint!** Create complete shopping lists with sections and items in a single API call.
 
 ```
 POST /api/v1/batch
 ```
 
+### Why use Batch?
+
+- **One request** - Create a list, multiple sections, and dozens of items at once
+- **Atomic** - All-or-nothing transaction: everything succeeds or nothing changes
+- **Efficient** - No need to chain multiple API calls and track IDs
+- **Flexible** - Three modes: create new list, add to existing list, or add to existing section
+
 ### Variant 1: Create New List with Sections and Items
+
+Create a complete shopping list structure from scratch:
 
 ```json
 {
@@ -362,6 +373,8 @@ POST /api/v1/batch
 
 ### Variant 2: Add Sections to Existing List
 
+Expand an existing list with new sections and items (use `list_id` from a previous response):
+
 ```json
 {
   "list_id": 1,
@@ -378,6 +391,8 @@ POST /api/v1/batch
 
 ### Variant 3: Add Items to Existing Section
 
+Quickly add multiple items to a section (use `section_id` from a previous response):
+
 ```json
 {
   "section_id": 1,
@@ -388,12 +403,12 @@ POST /api/v1/batch
 }
 ```
 
-**Response:**
+**Response** (contains only what was created):
 ```json
 {
-  "list": { ... },
-  "sections": [ ... ],
-  "items": [ ... ]
+  "list": { ... },      // only in Variant 1
+  "sections": [ ... ],  // in Variant 1 and 2
+  "items": [ ... ]      // always present
 }
 ```
 
