@@ -79,35 +79,37 @@ POST /api/v1/lists
 ```json
 {
   "name": "Weekly Shopping",
-  "icon": "🛒"
+  "icon": "cart"
 }
 ```
 
 | Field | Type | Required | Max Length |
 |-------|------|----------|------------|
 | name | string | Yes | 100 |
-| icon | string | No | 20 |
+| icon | string | No | 20 (emoji or alias) |
 
 **Available icons:**
 
-| Icon | Value (use in API) | Description |
-|------|-------------------|-------------|
-| 🛒 | `"🛒"` | Shopping cart (default) |
-| 🏠 | `"🏠"` | Home |
-| 🎁 | `"🎁"` | Gift |
-| 🎄 | `"🎄"` | Christmas |
-| 🎂 | `"🎂"` | Birthday |
-| 🍕 | `"🍕"` | Food |
-| 🥗 | `"🥗"` | Healthy food |
-| 💊 | `"💊"` | Medicine |
-| 🐕 | `"🐕"` | Pets |
-| 🧹 | `"🧹"` | Cleaning |
-| 📦 | `"📦"` | Packages |
-| ✈️ | `"✈️"` | Travel |
-| 🏋️ | `"🏋️"` | Fitness |
-| 📚 | `"📚"` | Books |
-| 🛠️ | `"🛠️"` | Tools |
-| 💼 | `"💼"` | Work |
+You can use either emoji directly or string aliases:
+
+| Icon | Emoji | String aliases |
+|------|-------|----------------|
+| 🛒 | `"🛒"` | `"cart"`, `"shopping"` |
+| 🏠 | `"🏠"` | `"home"`, `"house"` |
+| 🎁 | `"🎁"` | `"gift"`, `"present"` |
+| 🎄 | `"🎄"` | `"christmas"`, `"xmas"` |
+| 🎂 | `"🎂"` | `"birthday"`, `"cake"` |
+| 🍕 | `"🍕"` | `"food"`, `"pizza"` |
+| 🥗 | `"🥗"` | `"salad"`, `"healthy"` |
+| 💊 | `"💊"` | `"medicine"`, `"health"`, `"pills"` |
+| 🐕 | `"🐕"` | `"pet"`, `"pets"`, `"dog"` |
+| 🧹 | `"🧹"` | `"cleaning"`, `"clean"` |
+| 📦 | `"📦"` | `"package"`, `"packages"`, `"box"` |
+| ✈️ | `"✈️"` | `"travel"`, `"trip"`, `"flight"` |
+| 🏋️ | `"🏋️"` | `"fitness"`, `"gym"`, `"workout"` |
+| 📚 | `"📚"` | `"books"`, `"book"`, `"reading"` |
+| 🛠️ | `"🛠️"` | `"tools"`, `"tool"` |
+| 💼 | `"💼"` | `"work"`, `"office"`, `"business"` |
 
 ### Update List
 
