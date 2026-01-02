@@ -90,24 +90,24 @@ POST /api/v1/lists
 
 **Available icons:**
 
-| Icon | Description |
-|------|-------------|
-| 🛒 | Shopping cart (default) |
-| 🏠 | Home |
-| 🎁 | Gift |
-| 🎄 | Christmas |
-| 🎂 | Birthday |
-| 🍕 | Food |
-| 🥗 | Healthy food |
-| 💊 | Medicine |
-| 🐕 | Pets |
-| 🧹 | Cleaning |
-| 📦 | Packages |
-| ✈️ | Travel |
-| 🏋️ | Fitness |
-| 📚 | Books |
-| 🛠️ | Tools |
-| 💼 | Work |
+| Icon | Value (use in API) | Description |
+|------|-------------------|-------------|
+| 🛒 | `"🛒"` | Shopping cart (default) |
+| 🏠 | `"🏠"` | Home |
+| 🎁 | `"🎁"` | Gift |
+| 🎄 | `"🎄"` | Christmas |
+| 🎂 | `"🎂"` | Birthday |
+| 🍕 | `"🍕"` | Food |
+| 🥗 | `"🥗"` | Healthy food |
+| 💊 | `"💊"` | Medicine |
+| 🐕 | `"🐕"` | Pets |
+| 🧹 | `"🧹"` | Cleaning |
+| 📦 | `"📦"` | Packages |
+| ✈️ | `"✈️"` | Travel |
+| 🏋️ | `"🏋️"` | Fitness |
+| 📚 | `"📚"` | Books |
+| 🛠️ | `"🛠️"` | Tools |
+| 💼 | `"💼"` | Work |
 
 ### Update List
 
