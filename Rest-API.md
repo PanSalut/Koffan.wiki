@@ -13,8 +13,10 @@ Koffan provides a REST API for programmatic access to shopping lists.
 The API is disabled by default. To enable it, set the `API_TOKEN` environment variable:
 
 ```bash
-API_TOKEN=your-secret-token ./koffan
+API_TOKEN=your-secret-token
 ```
+
+> **Security note:** The API has no rate limiting. Use a strong, random token and keep it secret.
 
 ## Authentication
 
@@ -50,7 +52,7 @@ GET /api/v1/lists
     {
       "id": 1,
       "name": "Shopping",
-      "icon": "cart",
+      "icon": "🛒",
       "order": 1,
       "stats": {
         "total_items": 10,
@@ -77,7 +79,7 @@ POST /api/v1/lists
 ```json
 {
   "name": "Weekly Shopping",
-  "icon": "cart"
+  "icon": "🛒"
 }
 ```
 
@@ -85,6 +87,27 @@ POST /api/v1/lists
 |-------|------|----------|------------|
 | name | string | Yes | 100 |
 | icon | string | No | 20 |
+
+**Available icons:**
+
+| Icon | Description |
+|------|-------------|
+| 🛒 | Shopping cart (default) |
+| 🏠 | Home |
+| 🎁 | Gift |
+| 🎄 | Christmas |
+| 🎂 | Birthday |
+| 🍕 | Food |
+| 🥗 | Healthy food |
+| 💊 | Medicine |
+| 🐕 | Pets |
+| 🧹 | Cleaning |
+| 📦 | Packages |
+| ✈️ | Travel |
+| 🏋️ | Fitness |
+| 📚 | Books |
+| 🛠️ | Tools |
+| 💼 | Work |
 
 ### Update List
 
@@ -96,7 +119,7 @@ PUT /api/v1/lists/:id
 ```json
 {
   "name": "New Name",
-  "icon": "bag"
+  "icon": "🏠"
 }
 ```
 
@@ -315,7 +338,7 @@ POST /api/v1/batch
 {
   "list": {
     "name": "Weekly Shopping",
-    "icon": "cart",
+    "icon": "🛒",
     "sections": [
       {
         "name": "Produce",
@@ -498,7 +521,7 @@ curl -X POST http://localhost:3000/api/v1/batch \
   -d '{
     "list": {
       "name": "Grocery",
-      "icon": "cart",
+      "icon": "🛒",
       "sections": [
         {
           "name": "Fruits",
