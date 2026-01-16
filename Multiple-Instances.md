@@ -13,8 +13,6 @@ Need separate shopping lists for different households? You can run multiple Koff
 Here's a complete example using Traefik as a reverse proxy:
 
 ```yaml
-version: "3.8"
-
 services:
   traefik:
     image: traefik:v3.0
@@ -28,6 +26,8 @@ services:
 
   koffan-mom:
     image: ghcr.io/pansalut/koffan:latest
+    expose:
+      - "80"
     volumes:
       - ./data/mom:/data
     environment:
@@ -35,9 +35,12 @@ services:
       - DEFAULT_LANG=en
     labels:
       - "traefik.http.routers.mom.rule=Host(`mom.koffan.example.com`)"
+      - "traefik.http.services.mom.loadbalancer.server.port=80"
 
   koffan-dad:
     image: ghcr.io/pansalut/koffan:latest
+    expose:
+      - "80"
     volumes:
       - ./data/dad:/data
     environment:
@@ -45,9 +48,12 @@ services:
       - DEFAULT_LANG=en
     labels:
       - "traefik.http.routers.dad.rule=Host(`dad.koffan.example.com`)"
+      - "traefik.http.services.dad.loadbalancer.server.port=80"
 
   koffan-kids:
     image: ghcr.io/pansalut/koffan:latest
+    expose:
+      - "80"
     volumes:
       - ./data/kids:/data
     environment:
@@ -55,6 +61,7 @@ services:
       - DEFAULT_LANG=en
     labels:
       - "traefik.http.routers.kids.rule=Host(`kids.koffan.example.com`)"
+      - "traefik.http.services.kids.loadbalancer.server.port=80"
 ```
 
 Each instance gets:
@@ -69,8 +76,6 @@ If you prefer Nginx, here's a similar setup:
 ### docker-compose.yaml
 
 ```yaml
-version: "3.8"
-
 services:
   nginx:
     image: nginx:alpine
@@ -84,6 +89,8 @@ services:
 
   koffan-family1:
     image: ghcr.io/pansalut/koffan:latest
+    expose:
+      - "80"
     volumes:
       - ./data/family1:/data
     environment:
@@ -92,6 +99,8 @@ services:
 
   koffan-family2:
     image: ghcr.io/pansalut/koffan:latest
+    expose:
+      - "80"
     volumes:
       - ./data/family2:/data
     environment:
@@ -143,18 +152,6 @@ http {
         }
     }
 }
-```
-
-## Path-based Routing
-
-If you prefer path-based routing instead of subdomains:
-
-```yaml
-# Traefik labels example
-labels:
-  - "traefik.http.routers.mom.rule=PathPrefix(`/mom`)"
-  - "traefik.http.middlewares.mom-strip.stripprefix.prefixes=/mom"
-  - "traefik.http.routers.mom.middlewares=mom-strip"
 ```
 
 ## Adding Authentication with Cloudflare Access
