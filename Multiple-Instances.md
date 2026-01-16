@@ -162,3 +162,9 @@ This gives you:
 - Email-based authentication per subdomain
 - No additional passwords to remember
 - Easy user management through Cloudflare dashboard
+
+---
+
+## Need Help?
+
+If something doesn't work or this setup feels too complicated for your use case, please [open an issue](https://github.com/PanSalut/Koffan/issues/new) and let me know! I'm considering adding better multi-instance support directly in the app if there's enough interest.
