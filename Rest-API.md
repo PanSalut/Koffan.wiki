@@ -228,6 +228,7 @@ GET /api/v1/sections/:id/items
       "section_id": 1,
       "name": "Apples",
       "description": "Red apples",
+      "quantity": 2,
       "completed": false,
       "uncertain": false,
       "order": 1
@@ -264,7 +265,8 @@ POST /api/v1/items
 {
   "section_id": 1,
   "name": "Apples",
-  "description": "Red apples, 1kg"
+  "description": "Red apples",
+  "quantity": 2
 }
 ```
 
@@ -273,6 +275,7 @@ POST /api/v1/items
 | section_id | int | Yes | - |
 | name | string | Yes | 200 |
 | description | string | No | 500 |
+| quantity | int | No | - (default: 0) |
 
 ### Update Item
 
@@ -285,10 +288,13 @@ PUT /api/v1/items/:id
 {
   "name": "Green Apples",
   "description": "Granny Smith",
+  "quantity": 3,
   "completed": true,
   "uncertain": false
 }
 ```
+
+> **Note:** All fields are optional. Only provided fields will be updated. If `quantity` is not provided, the existing value is preserved.
 
 ### Delete Item
 
@@ -358,14 +364,14 @@ Create a complete shopping list structure from scratch:
       {
         "name": "Produce",
         "items": [
-          {"name": "Apples", "description": "Red, 1kg"},
-          {"name": "Bananas"}
+          {"name": "Apples", "description": "Red", "quantity": 2},
+          {"name": "Bananas", "quantity": 6}
         ]
       },
       {
         "name": "Dairy",
         "items": [
-          {"name": "Milk", "description": "2L"}
+          {"name": "Milk", "description": "2L", "quantity": 1}
         ]
       }
     ]
@@ -399,8 +405,8 @@ Quickly add multiple items to a section (use `section_id` from a previous respon
 {
   "section_id": 1,
   "items": [
-    {"name": "Oranges", "description": "Fresh"},
-    {"name": "Grapes"}
+    {"name": "Oranges", "description": "Fresh", "quantity": 4},
+    {"name": "Grapes", "quantity": 1}
   ]
 }
 ```
@@ -533,7 +539,7 @@ All errors follow this format:
 # Set token
 TOKEN="Bearer your-secret-token"
 
-# Create a list with sections and items
+# Create a list with sections and items (with quantities)
 curl -X POST http://localhost:3000/api/v1/batch \
   -H "Authorization: $TOKEN" \
   -H "Content-Type: application/json" \
@@ -545,8 +551,8 @@ curl -X POST http://localhost:3000/api/v1/batch \
         {
           "name": "Fruits",
           "items": [
-            {"name": "Apples"},
-            {"name": "Bananas"}
+            {"name": "Apples", "quantity": 4},
+            {"name": "Bananas", "quantity": 6}
           ]
         }
       ]
