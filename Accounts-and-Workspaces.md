@@ -10,7 +10,7 @@ By default Koffan has one shared password and behaves exactly as before. Set `MU
 ## Turning accounts on
 
 1. Back up your database file (see [Upgrading](https://github.com/PanSalut/Koffan#upgrading)).
-2. Set `MULTI_USER=true` and your own `APP_PASSWORD` (at least 8 characters, not the built-in default `shopping123`). Optionally set `ADMIN_USER` (default `admin`).
+2. Set `MULTI_USER=true` and your own `APP_PASSWORD` (at least 8 characters). Optionally set `ADMIN_USER` (default `admin`). If `APP_PASSWORD` is still the built-in default `shopping123`, the administrator gets that password and the log shows a warning: change it right after signing in (since 2.16.1; 2.16.0 refused to start).
 3. Restart Koffan and look for `Created administrator "admin"` in the log. Everyone signed in with the shared password is signed out.
 4. Sign in as the administrator and open *Manage workspaces* from the workspace menu in the header. Create an account for each person and keep *Add to the current workspace* ticked to put them in "Home", the default workspace that holds all your existing lists.
 
