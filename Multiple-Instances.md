@@ -2,6 +2,8 @@
 
 Need separate shopping lists for different households? You can run multiple Koffan instances, each with its own database and password. Since Koffan uses only **~2.5 MB RAM** per instance, running 10+ instances is totally fine.
 
+> **Since 2.16.0 there is also a single-instance option.** With `MULTI_USER=true` one Koffan instance gives every person their own login and keeps separate lists per household in [[workspaces|Accounts and Workspaces]]. Trade-offs: administrators can manage every workspace, webhooks and the REST API token are configured once for the whole instance, and behind a reverse proxy the login rate limit is shared by everyone. Separate instances, as described below, still give complete isolation.
+
 ## Use Cases
 
 - **Multiple households** - Separate lists for parents, siblings, in-laws
@@ -167,4 +169,4 @@ This gives you:
 
 ## Need Help?
 
-If something doesn't work or this setup feels too complicated for your use case, please [open an issue](https://github.com/PanSalut/Koffan/issues/new) and let me know! I'm considering adding better multi-instance support directly in the app if there's enough interest.
+If something doesn't work or this setup feels too complicated for your use case, please [open an issue](https://github.com/PanSalut/Koffan/issues/new) and let me know! If you would rather run one instance for everyone, see [[Accounts and Workspaces]].

@@ -36,6 +36,10 @@ services:
 
 `WEBHOOK_URL` must use the `http` or `https` scheme. An unsupported event name makes the webhook configuration invalid and disables outbound delivery until the configuration is corrected.
 
+### Accounts and workspaces
+
+Webhooks are configured once for the whole instance. With `MULTI_USER=true`, `WEBHOOK_URL` receives the item events of every workspace, including list and section names, and the payload carries no workspace ID. On an instance shared by several households, leave webhooks disabled unless everyone trusts the receiver. *Clear database* sends `item.deleted` only for the items of the workspace being cleared.
+
 ## Events
 
 | Event | Trigger |

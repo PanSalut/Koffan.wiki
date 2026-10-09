@@ -22,6 +22,23 @@ API_TOKEN=your-secret-token
 
 > **Security note:** The API has no rate limiting. Use a strong, random token and keep it secret.
 
+### Workspaces (since 2.16.0)
+
+Without `MULTI_USER=true` nothing changes: the API sees all lists, as before.
+
+With [[accounts and workspaces|Accounts and Workspaces]] enabled, the token works on exactly one workspace, set with `API_WORKSPACE_ID` (default `1`, the "Home" workspace):
+
+```bash
+API_TOKEN=your-secret-token
+API_WORKSPACE_ID=2
+```
+
+- `GET /lists` and `GET /history` return only that workspace's data.
+- Lists, sections, items and history entries of other workspaces behave as if they did not exist: `404 not_found` ("List not found", "Section not found", "Item not found", "History entry not found"), also when their IDs are sent in a request body (`list_id`, `section_id`, batch requests). `POST /history/batch-delete` skips IDs of other workspaces and does not count them in `deleted`.
+- Real-time updates caused by API calls reach only the people in that workspace. Webhooks are not per workspace (see [[Webhooks]]).
+- There is one token per instance. Find workspace IDs with `sqlite3 /path/to/shopping.db "SELECT id, name FROM workspaces;"`.
+- Koffan refuses to start if `API_WORKSPACE_ID` is not a positive number. While the API is enabled, its workspace cannot be deleted from the web interface; if it is missing anyway, every API request answers `503 api_workspace_missing`.
+
 ## Authentication
 
 All requests require a Bearer token in the `Authorization` header:
@@ -35,6 +52,7 @@ Authorization: Bearer your-secret-token
 | Error Code | Status | Description |
 |------------|--------|-------------|
 | `api_disabled` | 503 | API_TOKEN not configured |
+| `api_workspace_missing` | 503 | With accounts enabled: the workspace in API_WORKSPACE_ID does not exist |
 | `missing_token` | 401 | No Authorization header |
 | `invalid_format` | 401 | Wrong format (not "Bearer token") |
 | `invalid_token` | 401 | Token doesn't match API_TOKEN |
@@ -528,7 +546,7 @@ All errors follow this format:
 | 400 | Bad Request (validation error) |
 | 401 | Unauthorized (auth failed) |
 | 404 | Not Found |
-| 503 | Service Unavailable (API disabled) |
+| 503 | Service Unavailable (API disabled, or its workspace is missing) |
 | 500 | Internal Server Error |
 
 ---
